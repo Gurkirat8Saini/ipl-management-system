@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL Ultra Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#050816;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+font-size:38px;
+color:#38bdf8;
+animation:fadeOut 2s forwards;
+}
+
+@keyframes fadeOut{
+0%{opacity:1;}
+80%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+
+header{
+padding:30px;
+text-align:center;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(0,255,255,0.2);
+}
+
+header h1{
+font-size:50px;
+color:#38bdf8;
+text-shadow:0 0 15px #38bdf8;
+}
+
+header p{
+margin-top:10px;
+color:#cbd5e1;
+font-size:18px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:25px;
+flex-wrap:wrap;
+}
+
+nav button{
+padding:14px 28px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#0ea5e9,#2563eb);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 15px rgba(37,99,235,0.6);
+}
+
+nav button:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 0 25px rgba(56,189,248,0.9);
+}
+
+.tab{
+display:none;
+padding:40px 7%;
+animation:fade 0.5s ease;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h2{
+font-size:45px;
+margin-bottom:20px;
+color:#38bdf8;
+}
+
+.hero p{
+font-size:18px;
+color:#cbd5e1;
+margin-bottom:30px;
+}
+
+.hero-btn{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#06b6d4,#2563eb);
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.hero-btn:hover{
+transform:scale(1.08);
+}
+
+.quote-box{
+margin-top:40px;
+padding:25px;
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+backdrop-filter:blur(12px);
+font-size:22px;
+color:#facc15;
+text-align:center;
+box-shadow:0 0 25px rgba(255,255,255,0.08);
+}
+
+.section-title{
+font-size:35px;
+margin-bottom:30px;
+text-align:center;
+color:#38bdf8;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.06);
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(12px);
+transition:0.4s;
+box-shadow:0 0 15px rgba(255,255,255,0.05);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 0 25px rgba(56,189,248,0.5);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#facc15;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+}
+
+table th{
+background:#0ea5e9;
+padding:18px;
+}
+
+table td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+input{
+padding:14px;
+border:none;
+border-radius:30px;
+width:280px;
+background:rgba(255,255,255,0.08);
+color:white;
+outline:none;
+}
+
+footer{
+margin-top:50px;
+padding:25px;
+text-align:center;
+background:rgba(255,255,255,0.05);
+color:#cbd5e1;
+}
+
+@media(max-width:768px){
+
+header h1{
+font-size:35px;
+}
+
+.hero h2{
+font-size:30px;
+}
+
+nav{
+flex-direction:column;
+align-items:center;
+}
+
+nav button{
+width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<h1>🏏 IPL ULTRA</h1>
+</div>
+
+<header>
+<h1>IPL ULTRA DASHBOARD</h1>
+<p>Ultimate Cricket Experience with JavaScript</p>
+</header>
+
+<nav>
+<button onclick="showTab('home')">Home</button>
+<button onclick="showTab('matches')">Matches</button>
+<button onclick="showTab('points')">Points Table</button>
+<button onclick="showTab('stats')">Stats</button>
+<button onclick="showTab('squad')">Squad</button>
+</nav>
+
+<section id="home" class="tab active">
+
+<div class="hero">
+
+<h2>Welcome Cricket Fans 🔥</h2>
+
+<p>Experience IPL Like Never Before</p>
+
+<button class="hero-btn">Explore Now</button>
+
+<div class="quote-box">
+<p id="quoteText">“Pressure is a privilege. Champions rise when the world watches.”</p>
+</div>
+
+<div style="margin-top:40px;">
+<input type="text" id="favInput" placeholder="Enter Favourite IPL Team">
+<button class="hero-btn" onclick="saveTeam()">Save Team</button>
+
+<p id="savedMsg" style="margin-top:15px;color:#38bdf8;font-size:18px;"></p>
+</div>
+
+</div>
+
+</section>
+
+<section id="matches" class="tab">
+
+<h2 class="section-title">IPL Matches</h2>
+
+<div style="text-align:center;margin-bottom:25px;">
+<input type="text" id="searchMatch" placeholder="Search Match..." onkeyup="searchMatches()">
+</div>
+
+<div class="card-container" id="matchesContainer">
+
+<div class="card match-card">
+<h3>CSK vs RCB</h3>
+<p>📍 Chepauk Stadium</p>
+<p>📅 24 May 2026</p>
+</div>
+
+<div class="card match-card">
+<h3>MI vs GT</h3>
+<p>📍 Wankhede Stadium</p>
+<p>📅 25 May 2026</p>
+</div>
+
+<div class="card match-card">
+<h3>KKR vs RR</h3>
+<p>📍 Eden Gardens</p>
+<p>📅 27 May 2026</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="points" class="tab">
+
+<h2 class="section-title">Points Table</h2>
+
+<table>
+
+<tr>
+<th>Position</th>
+<th>Team</th>
+<th>Matches</th>
+<th>Points</th>
+</tr>
+
+<tr><td>1</td><td>PBKS</td><td>14</td><td>24</td></tr>
+<tr><td>2</td><td>GT</td><td>14</td><td>20</td></tr>
+<tr><td>3</td><td>MI</td><td>14</td><td>18</td></tr>
+<tr><td>4</td><td>SRH</td><td>14</td><td>16</td></tr>
+<tr><td>5</td><td>RCB</td><td>14</td><td>14</td></tr>
+<tr><td>6</td><td>CSK</td><td>14</td><td>12</td></tr>
+<tr><td>7</td><td>DC</td><td>14</td><td>10</td></tr>
+<tr><td>8</td><td>RR</td><td>14</td><td>8</td></tr>
+<tr><td>9</td><td>LSG</td><td>14</td><td>6</td></tr>
+<tr><td>10</td><td>KKR</td><td>14</td><td>4</td></tr>
+
+</table>
+
+</section>
+
+<section id="stats" class="tab">
+
+<h2 class="section-title">Player Stats</h2>
+
+<div class="card-container">
+
+<div class="card">
+<h3>Orange Cap</h3>
+<p>Shubman Gill</p>
+<p>741 Runs</p>
+</div>
+
+<div class="card">
+<h3>Purple Cap</h3>
+<p>Jasprit Bumrah</p>
+<p>25 Wickets</p>
+</div>
+
+<div class="card">
+<h3>Most Sixes</h3>
+<p>Priyansh Arya</p>
+<p>38 Sixes</p>
+</div>
+
+<div class="card">
+<h3>Highest Score</h3>
+<p>Abhishek Sharma</p>
+<p>124 Runs</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="squad" class="tab">
+
+<h2 class="section-title">IPL Squad</h2>
+
+<div class="card-container">
+
+<div class="card"><h3>Shreyas Iyer</h3><p>Team : PBKS</p></div>
+<div class="card"><h3>Shubman Gill</h3><p>Team : GT</p></div>
+<div class="card"><h3>Rohit Sharma</h3><p>Team : MI</p></div>
+<div class="card"><h3>Pat Cummins</h3><p>Team : SRH</p></div>
+<div class="card"><h3>Virat Kohli</h3><p>Team : RCB</p></div>
+<div class="card"><h3>MS Dhoni</h3><p>Team : CSK</p></div>
+<div class="card"><h3>KL Rahul</h3><p>Team : DC</p></div>
+<div class="card"><h3>Riyan Parag</h3><p>Team : RR</p></div>
+<div class="card"><h3>Nicholas Pooran</h3><p>Team : LSG</p></div>
+<div class="card"><h3>Sunil Narine</h3><p>Team : KKR</p></div>
+
+</div>
+
+</section>
+
+<section style="padding:40px 7%;text-align:center;">
+
+<h2 class="section-title">PLAYER FEEDBACK</h2>
+
+<input type="text" id="feedbackName" placeholder="Enter Your Name">
+
+<br><br>
+
+<textarea id="feedbackText" placeholder="Enter Feedback" style="width:60%;padding:18px;border-radius:15px;background:rgba(255,255,255,0.08);color:white;border:none;height:120px;"></textarea>
+
+<br><br>
+
+<button class="hero-btn" onclick="validateFeedback()">Submit Feedback</button>
+
+<p id="feedbackMsg" style="margin-top:18px;font-size:18px;color:#38bdf8;"></p>
+
+</section>
+
+<footer>
+Made by Gurkirat Singh | IPL Ultra Dashboard
+</footer>
+
+<script>
+
+setTimeout(()=>{
+alert('Welcome to IPL Ultra Dashboard 🔥');
+},2200);
+
+async function loadQuote(){
+
+try{
+
+const response=await fetch('https://api.quotable.io/random');
+
+const data=await response.json();
+
+document.getElementById('quoteText').innerText='"'+data.content+'"';
+
+}
+
+catch(error){
+console.log(error);
+}
+}
+
+loadQuote();
+
+function saveTeam(){
+
+const favTeam=document.getElementById('favInput').value;
+
+if(favTeam.trim()===''){
+
+alert('Please Enter Team Name');
+return;
+}
+
+localStorage.setItem('favoriteTeam',favTeam);
+
+document.getElementById('savedMsg').innerText='Saved Team : '+favTeam;
+}
+
+window.onload=function(){
+
+const saved=localStorage.getItem('favoriteTeam');
+
+if(saved){
+
+document.getElementById('savedMsg').innerText='Saved Team : '+saved;
+}
+}
+
+function showTab(tabId){
+
+const tabs=document.querySelectorAll('.tab');
+
+tabs.forEach(tab=>{
+tab.classList.remove('active');
+});
+
+document.getElementById(tabId).classList.add('active');
+}
+
+function searchMatches(){
+
+const value=document.getElementById('searchMatch').value.toLowerCase();
+
+const cards=document.querySelectorAll('.match-card');
+
+cards.forEach(card=>{
+
+if(card.innerText.toLowerCase().includes(value)){
+
+card.style.display='block';
+}
+
+else{
+
+card.style.display='none';
+}
+
+});
+}
+
+function validateFeedback(){
+
+const name=document.getElementById('feedbackName').value;
+
+const text=document.getElementById('feedbackText').value;
+
+if(name.trim()===''||text.trim()===''){
+
+document.getElementById('feedbackMsg').innerText='❌ Fill all fields properly';
+
+return;
+}
+
+if(text.length<10){
+
+document.getElementById('feedbackMsg').innerText='⚠ Feedback too short';
+
+return;
+}
+
+document.getElementById('feedbackMsg').innerText='✅ Feedback Submitted Successfully';
+}
+
+</script>
+
+</body>
+</html>
